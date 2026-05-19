@@ -3,7 +3,8 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'Poroburu',
-  description: 'Poroburu Validator',
+  description:
+    'Cryptographic infrastructure builder — multichain signing with openKMS, Cosmos and Solana depth, and reliability engineering.',
 }
 import { ThemeProvider } from "next-themes"
 
