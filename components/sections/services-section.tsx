@@ -4,6 +4,13 @@ import type { ReactNode } from "react"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { services } from "@/lib/services"
 import {
+  contentWide,
+  sectionContainer,
+  sectionContent,
+  sectionTitle,
+  sectionTransition,
+} from "@/lib/layout"
+import {
   DISCORD_URL,
   GITHUB_PROFILE_URL,
   TELEGRAM_URL,
@@ -53,7 +60,11 @@ function IconLink({
 }) {
   if (!href) {
     return (
-      <span className="opacity-50" aria-label={label} title={`${label} (link coming soon)`}>
+      <span
+        className="text-foreground"
+        aria-label={label}
+        title={`${label} (link coming soon)`}
+      >
         {children}
       </span>
     )
@@ -74,7 +85,7 @@ function IconLink({
 
 function CommunityIconRow() {
   return (
-    <div className="flex items-center gap-3 mb-2">
+    <div className="flex items-center gap-3 mb-2 text-foreground">
       <IconLink href={X_PROFILE_URL} label="X">
         <XIcon />
       </IconLink>
@@ -90,7 +101,7 @@ function CommunityIconRow() {
 
 function ServiceCapabilities({ items }: { items: string[] }) {
   return (
-    <ul className="mt-4 list-disc pl-5 space-y-1.5 text-sm text-muted-foreground">
+    <ul className="mt-4 list-disc pl-5 space-y-1.5 text-sm 2xl:text-base text-muted-foreground">
       {items.map((item) => (
         <li key={item}>{item}</li>
       ))}
@@ -102,21 +113,20 @@ export function ServicesSection() {
   const [community, development] = services
 
   return (
-    <section
-      id="services"
-      className="w-full flex-1 py-8 md:py-16 lg:py-24 bg-gray-100 dark:bg-gray-800 flex items-center"
-    >
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="w-full max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-center mb-12">
-            Services
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 justify-items-stretch">
+    <section id="services" className="w-full bg-gray-100 dark:bg-gray-800">
+      <div className={sectionContainer}>
+        <div className={`${contentWide} ${sectionTransition}`}>
+          <h2 className={sectionTitle}>Services</h2>
+        </div>
+      </div>
+      <div className={`${sectionContainer} ${sectionContent}`}>
+        <div className={contentWide}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 2xl:gap-8 justify-items-stretch">
             <Card>
               <CardHeader>
                 <CommunityIconRow />
-                <CardTitle>{community.title}</CardTitle>
-                <CardDescription>{community.description}</CardDescription>
+                <CardTitle className="2xl:text-2xl">{community.title}</CardTitle>
+                <CardDescription className="2xl:text-lg">{community.description}</CardDescription>
                 <ServiceCapabilities items={community.capabilities} />
               </CardHeader>
             </Card>
@@ -125,8 +135,8 @@ export function ServicesSection() {
                 <a href={GITHUB_PROFILE_URL} target="_blank" rel="noopener noreferrer">
                   <GitHubIcon />
                 </a>
-                <CardTitle>{development.title}</CardTitle>
-                <CardDescription>{development.description}</CardDescription>
+                <CardTitle className="2xl:text-2xl">{development.title}</CardTitle>
+                <CardDescription className="2xl:text-lg">{development.description}</CardDescription>
                 <ServiceCapabilities items={development.capabilities} />
               </CardHeader>
             </Card>
