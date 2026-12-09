@@ -1,11 +1,9 @@
 import {
-  gtmMaterialLinks,
   IC_COSMOS_SOURCE_URL,
+  KPARSER2_SOURCE_URL,
   OPENKMS_DOCS_URL,
   OPENKMS_SOURCE_URL,
-  PAY_INTEGRATION_BRANCH_URL,
   PAY_INTEGRATION_DIFF_URL,
-  PAY_SH_URL,
   TMKMS_URL,
   type SiteLink,
 } from "@/lib/site-links"
@@ -24,74 +22,113 @@ export type Project = {
   oneLiner: string
   bullets: string[]
   stack: string[]
-  roadmap?: string[]
   linkGroups: LinkGroup[]
   logoSrc?: string
 }
 
 export const projects: Project[] = [
   {
-    id: "openkms",
-    title: "openKMS",
+    id: "porotoss",
+    title: "porotoss",
     featured: true,
-    role: "Founder / technical lead",
+    badge: "Live on the ladder",
+    role: "Builder · Sep 2026 – present",
     oneLiner:
-      "YubiHSM2-backed, deny-by-default multichain transaction signer. Modular architecture with EVM on the roadmap; Solana and Cosmos proved the proof of concept.",
+      "StarCraft II AI bot on the AI Arena ladder: a thin C# client hands every frame to an F# decision policy built on typed engine contracts.",
     bullets: [
-      "Private keys never leave the HSM — generated or imported under ceremony.",
-      "Per-key policy: rate limits, spend caps, allowlists, and kill switches before any signature.",
-      "Built for the agentic economy: wallets and agents sign through policy, not raw key material.",
+      "Two races live on the ladder since November 2026, sharing reusable F# strategy kernels.",
+      "Every match runs headless in a pinned arena-client image with no egress, on a K3s cluster with Kueue admission.",
+      "Argo Workflows turns each pull request into match verdicts; ephemeral GitHub Actions runners (ARC) on a separate CI cluster.",
+      "Runs on a three-node Proxmox cluster with PostgreSQL, S3-compatible object storage and a private OCI registry.",
     ],
-    stack: ["Rust", "YubiHSM2", "Modular signers", "Multichain", "EVM · Solana · Cosmos"],
-    roadmap: ["Agent harnesses", "Partner integrations", "Managed KMS revenue"],
-    logoSrc: "/openkms-logo.svg",
+    stack: [".NET 10", "F#", "C#", "K3s", "Kueue", "Argo Workflows", "Proxmox", "PostgreSQL"],
+    linkGroups: [],
+  },
+  {
+    id: "validators",
+    title: "Validator operations",
+    role: "Operator · Feb 2022 – Aug 2025",
+    oneLiner:
+      "Ran proof-of-stake validators as Poroburu: Akash, Jackal, Juno and AtomOne with Neta DAO; Passage and Nomic directly.",
+    bullets: [
+      "Signing keys kept off the validator hosts with TMKMS and YubiHSM2.",
+      "Bonded WAN across multiple ISPs on OpenWrt, with UPS, run to production standards.",
+      "On call with the validator community and core teams through upgrades and incidents.",
+      "Elected by the Juno validator set as a Development Department delegate (2024).",
+    ],
+    stack: ["Linux", "Cosmos SDK", "Tendermint", "TMKMS", "YubiHSM2", "OpenWrt"],
     linkGroups: [
       {
-        title: "Product",
-        links: [
-          { label: "Docs", href: OPENKMS_DOCS_URL },
-          { label: "Source", href: OPENKMS_SOURCE_URL },
-          { label: "TMKMS inspiration", href: TMKMS_URL },
-        ],
+        title: "Reference",
+        links: [{ label: "TMKMS", href: TMKMS_URL }],
       },
+    ],
+  },
+  {
+    id: "kparser2",
+    title: "kparser2",
+    role: "Builder",
+    oneLiner:
+      "MMO analytics app with a packet-native telemetry pipeline: C++ capture → ZeroMQ → F# decoders → .NET 8.",
+    bullets: [
+      "Headless CLI and WPF host share one fixture-tested decoding core.",
+      "Used as the harness for agentic development loops.",
+      "Protocol knowledge context-engineered from community technical resources and source.",
+    ],
+    stack: ["C++", "ZeroMQ", "F#", ".NET 8", "WPF"],
+    linkGroups: [
       {
-        title: "Colosseum",
-        links: [{ label: "pay.sh hackathon POC", href: PAY_SH_URL }],
-      },
-      {
-        title: "Integration reference",
-        links: [
-          { label: "Pay integration branch", href: PAY_INTEGRATION_BRANCH_URL },
-          {
-            label: "Signing provider diff",
-            href: PAY_INTEGRATION_DIFF_URL,
-            hint: "What it takes to add openKMS as a signing provider",
-          },
-        ],
-      },
-      {
-        title: "Materials",
-        links: gtmMaterialLinks(),
+        title: "Source",
+        links: [{ label: "GitHub", href: KPARSER2_SOURCE_URL }],
       },
     ],
   },
   {
     id: "ic-cosmos",
     title: "IC-Cosmos",
-    badge: "Proof of concept",
-    role: "Builder",
+    badge: "v0.1.0-beta",
+    role: "Builder · DFINITY developer grant, 2025",
     oneLiner:
-      "Internet Computer canisters connected to Cosmos via HTTPS outcalls and threshold ECDSA signing.",
+      "Rust RPC canister on the Internet Computer that signs and sends Cosmos Hub transactions through threshold ECDSA.",
     bullets: [
-      "Final production milestone was not delivered — this remains a learning artifact.",
-      "Functionally signs and queries against ATOM provider testnet RPC today.",
-      "Where Cosmos depth was developed before the current multichain signing focus.",
+      "Selected for a DFINITY developer grant.",
+      "Ported ic-solana toward Cosmos: Schnorr → ECDSA, Solana abstractions → Cosmos SDK / Tendermint.",
+      "Queries and signs against Cosmos testnet RPC via HTTPS outcalls.",
     ],
-    stack: ["Rust", "ICP", "Candid", "Cosmos"],
+    stack: ["Rust", "ICP", "Candid", "Cosmos SDK", "Threshold ECDSA"],
     linkGroups: [
       {
         title: "Source",
         links: [{ label: "GitHub", href: IC_COSMOS_SOURCE_URL }],
+      },
+    ],
+  },
+  {
+    id: "openkms",
+    title: "openKMS",
+    badge: "Prototype",
+    role: "Builder · Colosseum (Solana) hackathon",
+    oneLiner:
+      "HSM for on-chain agents: a YubiHSM2-backed Cosmos and Solana signer with a policy engine in front of every signature.",
+    bullets: [
+      "Same remote-HSM pattern as the validators, packaged for agents on a Raspberry Pi.",
+      "Deny-by-default policy engine: rate limits, spend caps, allowlists and kill switches per key.",
+      "Integrated with pay.sh, intercepting x402 payment requests from an agent to the signing provider.",
+    ],
+    stack: ["Rust", "YubiHSM2", "Solana", "Cosmos", "x402"],
+    logoSrc: "/openkms-logo.svg",
+    linkGroups: [
+      {
+        title: "Links",
+        links: [
+          { label: "Source", href: OPENKMS_SOURCE_URL },
+          { label: "Docs", href: OPENKMS_DOCS_URL },
+          {
+            label: "pay.sh signing-provider diff",
+            href: PAY_INTEGRATION_DIFF_URL,
+            hint: "What it takes to add openKMS as a signing provider",
+          },
+        ],
       },
     ],
   },

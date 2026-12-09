@@ -1,8 +1,6 @@
 "use client"
 
 import type { ReactNode } from "react"
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { services } from "@/lib/services"
 import {
   contentWide,
   sectionContainer,
@@ -17,7 +15,7 @@ import {
   X_PROFILE_URL,
 } from "@/lib/site-links"
 
-function GitHubIcon({ className = "w-8 h-8 mb-2" }: { className?: string }) {
+function GitHubIcon({ className = "w-8 h-8" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
       <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
@@ -58,17 +56,7 @@ function IconLink({
   label: string
   children: ReactNode
 }) {
-  if (!href) {
-    return (
-      <span
-        className="text-foreground"
-        aria-label={label}
-        title={`${label} (link coming soon)`}
-      >
-        {children}
-      </span>
-    )
-  }
+  if (!href) return null
 
   return (
     <a
@@ -76,70 +64,41 @@ function IconLink({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="hover:opacity-80 transition-opacity"
+      className="text-foreground hover:opacity-80 transition-opacity"
     >
       {children}
     </a>
   )
 }
 
-function CommunityIconRow() {
+export function ConnectSection() {
   return (
-    <div className="flex items-center gap-3 mb-2 text-foreground">
-      <IconLink href={X_PROFILE_URL} label="X">
-        <XIcon />
-      </IconLink>
-      <IconLink href={DISCORD_URL} label="Discord">
-        <DiscordIcon />
-      </IconLink>
-      <IconLink href={TELEGRAM_URL} label="Telegram">
-        <TelegramIcon />
-      </IconLink>
-    </div>
-  )
-}
-
-function ServiceCapabilities({ items }: { items: string[] }) {
-  return (
-    <ul className="mt-4 list-disc pl-5 space-y-1.5 text-sm 2xl:text-base text-muted-foreground">
-      {items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
-  )
-}
-
-export function ServicesSection() {
-  const [community, development] = services
-
-  return (
-    <section id="services" className="w-full bg-gray-100 dark:bg-gray-800">
+    <section id="connect" className="w-full bg-gray-100 dark:bg-gray-800">
       <div className={sectionContainer}>
         <div className={`${contentWide} ${sectionTransition}`}>
-          <h2 className={sectionTitle}>Services</h2>
+          <h2 className={sectionTitle}>Connect</h2>
         </div>
       </div>
       <div className={`${sectionContainer} ${sectionContent}`}>
-        <div className={contentWide}>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 2xl:gap-8 justify-items-stretch">
-            <Card>
-              <CardHeader>
-                <CommunityIconRow />
-                <CardTitle className="2xl:text-2xl">{community.title}</CardTitle>
-                <CardDescription className="2xl:text-lg">{community.description}</CardDescription>
-                <ServiceCapabilities items={community.capabilities} />
-              </CardHeader>
-            </Card>
-            <Card>
-              <CardHeader>
-                <a href={GITHUB_PROFILE_URL} target="_blank" rel="noopener noreferrer">
-                  <GitHubIcon />
-                </a>
-                <CardTitle className="2xl:text-2xl">{development.title}</CardTitle>
-                <CardDescription className="2xl:text-lg">{development.description}</CardDescription>
-                <ServiceCapabilities items={development.capabilities} />
-              </CardHeader>
-            </Card>
+        <div className={`${contentWide} flex flex-col items-center gap-6 text-center`}>
+          <p className="max-w-2xl text-base md:text-lg 2xl:text-xl text-muted-foreground leading-relaxed">
+            Looking for a full-time software role in systems, infrastructure or backend
+            engineering from mid-2027, in Toronto or remote within Ontario. Reach me on X or
+            through GitHub.
+          </p>
+          <div className="flex items-center gap-6">
+            <IconLink href={GITHUB_PROFILE_URL} label="GitHub">
+              <GitHubIcon />
+            </IconLink>
+            <IconLink href={X_PROFILE_URL} label="X">
+              <XIcon />
+            </IconLink>
+            <IconLink href={DISCORD_URL} label="Discord">
+              <DiscordIcon />
+            </IconLink>
+            <IconLink href={TELEGRAM_URL} label="Telegram">
+              <TelegramIcon />
+            </IconLink>
           </div>
         </div>
       </div>

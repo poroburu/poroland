@@ -37,7 +37,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 variant="outline"
                 className="border-orange-500 text-orange-600 dark:text-orange-400 2xl:text-sm"
               >
-                Primary focus
+                Current focus
               </Badge>
             )}
             {project.badge && (
@@ -60,34 +60,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </div>
       </CardHeader>
       <CardContent className="flex-1 flex flex-col gap-5 2xl:gap-6">
-        {project.roadmap && (
-          <div>
-            <p className="text-xs 2xl:text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-2">
-              Roadmap
-            </p>
-            <ol className="flex flex-wrap items-center gap-2 text-sm 2xl:text-base">
-              {project.roadmap.map((phase, index) => (
-                <li key={phase} className="flex items-center gap-2">
-                  <span
-                    className="rounded-full px-2.5 py-0.5 text-xs 2xl:text-sm font-medium"
-                    style={
-                      project.featured
-                        ? { backgroundColor: `${BITCOIN_ORANGE}22`, color: BITCOIN_ORANGE }
-                        : undefined
-                    }
-                  >
-                    {phase}
-                  </span>
-                  {index < project.roadmap!.length - 1 && (
-                    <span className="text-muted-foreground" aria-hidden>
-                      →
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </div>
-        )}
         <ul className="list-disc pl-5 space-y-2 text-sm 2xl:text-base text-muted-foreground">
           {project.bullets.map((bullet) => (
             <li key={bullet}>{bullet}</li>
